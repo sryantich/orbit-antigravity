@@ -284,6 +284,25 @@ export {
   fromUnixTimestamp,
 } from './date';
 
+// Event emitter utilities
+export {
+  EventEmitter,
+  createEventEmitter,
+  EventBus,
+  createEventBus,
+  Subject,
+  BehaviorSubject,
+  ReplaySubject,
+  createSubject,
+  createBehaviorSubject,
+  createReplaySubject,
+  waitForEvent,
+  eventIterator,
+  type EventHandler,
+  type UnsubscribeFn,
+  type EventEmitterOptions,
+} from './events';
+
 // Caching utilities
 export {
   Cache,
