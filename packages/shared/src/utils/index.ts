@@ -284,6 +284,32 @@ export {
   fromUnixTimestamp,
 } from './date';
 
+// HTTP client utilities
+export {
+  HttpClient,
+  createHttpClient,
+  httpRequest,
+  get as httpGet,
+  post as httpPost,
+  put as httpPut,
+  del as httpDelete,
+  createHttpError,
+  isHttpError,
+  getHttpErrorMessage,
+  buildHeaders,
+  serializeBody,
+  parseHeaders,
+  buildUrl as buildHttpUrl,
+  addQueryParams,
+  createTimeoutController,
+  type HttpMethod,
+  type HttpRequestOptions,
+  type HttpResponse,
+  type HttpError,
+  type HttpErrorCode,
+  type HttpClientOptions,
+} from './http';
+
 // Logger utilities
 export {
   Logger,
