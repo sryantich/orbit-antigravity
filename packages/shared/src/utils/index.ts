@@ -754,6 +754,28 @@ export {
   type KeyExtractor,
 } from './sorted';
 
+// Deep diff utilities
+export {
+  deepEqual,
+  shallowEqual,
+  diff as deepDiff,
+  getChanges,
+  hasDifferences,
+  diffSummary,
+  applyDiff,
+  reverseDiff,
+  formatDiff,
+  filterDiff,
+  filterDiffByPath,
+  getChangedPaths,
+  hasPathChanged,
+  merge3Way,
+  type DiffType,
+  type DiffResult,
+  type DiffOptions,
+  type MergeConflict,
+} from './diff';
+
 // State machine utilities
 export {
   createStateMachine,
