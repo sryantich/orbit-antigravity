@@ -604,6 +604,38 @@ export {
   type Comparator,
 } from './functional';
 
+// JSON Pointer and path utilities
+export {
+  escapeToken,
+  unescapeToken,
+  parsePointer,
+  compilePointer,
+  getPointer,
+  hasPointer,
+  setPointer,
+  removePointer,
+  parseDotPath,
+  getPath as getJsonPath,
+  getPathOr as getJsonPathOr,
+  setPath as setJsonPath,
+  updatePath as updateJsonPath,
+  removePath as removeJsonPath,
+  hasPath as hasJsonPath,
+  flatten as flattenObject,
+  unflatten as unflattenObject,
+  applyPatch,
+  applyPatches,
+  createPatch,
+  getAllPaths,
+  getParentPointer,
+  getLastToken,
+  joinPointers,
+  isChildPointer,
+  type JsonValue,
+  type JsonObject,
+  type PatchOperation,
+} from './json-pointer';
+
 // State machine utilities
 export {
   createStateMachine,
