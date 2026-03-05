@@ -284,6 +284,23 @@ export {
   fromUnixTimestamp,
 } from './date';
 
+// State machine utilities
+export {
+  createStateMachine,
+  StateMachineBuilder,
+  stateMachine,
+  canTransition,
+  findTransitionPath,
+  getReachableStates,
+  isTerminalState,
+  getTerminalStates,
+  toMermaidDiagram,
+  toDotGraph,
+  type StateTransition,
+  type StateMachineConfig,
+  type StateMachineInstance,
+} from './state-machine';
+
 // Event emitter utilities
 export {
   EventEmitter,
