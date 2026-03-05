@@ -161,3 +161,24 @@ export function isServerEvent(event: unknown): event is WsServerEvent {
     'connected',
   ].includes(e.type ?? '');
 }
+
+// ============================================
+// Event Builders
+// ============================================
+
+export {
+  createSubscribeEvent,
+  createUnsubscribeEvent,
+  createAgentDispatchEvent,
+  createArtifactApproveEvent,
+  createArtifactRejectEvent,
+  createInstanceStatusEvent,
+  createAgentStatusEvent,
+  createAgentLogEvent,
+  createArtifactCreatedEvent,
+  createArtifactUpdatedEvent,
+  createErrorEvent,
+  createConnectedEvent,
+  serializeEvent,
+  parseEvent,
+} from './builders.js';
