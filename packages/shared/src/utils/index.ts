@@ -512,6 +512,41 @@ export {
   parseDataUriToBytes,
 } from './base64';
 
+// Assertion utilities
+export {
+  assert,
+  assertDefined,
+  assertNotNull,
+  assertNotUndefined,
+  assertNever,
+  unreachable,
+  assertString,
+  assertNumber,
+  assertFiniteNumber,
+  assertInteger,
+  assertBoolean,
+  assertFunction,
+  assertObject,
+  assertArray,
+  assertInRange,
+  assertPositive,
+  assertNonNegative,
+  assertNonEmptyString,
+  assertNonEmptyArray,
+  assertMatches,
+  assertHasProperty,
+  invariant,
+  precondition,
+  postcondition,
+  check,
+  isDefined,
+  isNullish,
+  isAssertionError,
+  withAssertions,
+  createTypeAssertion,
+  type AssertionError,
+} from './assert';
+
 // State machine utilities
 export {
   createStateMachine,
