@@ -302,6 +302,25 @@ export {
   type TokenBucketOptions,
 } from './rate-limiter';
 
+// Circuit breaker utilities
+export {
+  CircuitBreaker,
+  CircuitBreakerRegistry,
+  CircuitOpenError,
+  CircuitTimeoutError,
+  createCircuitBreaker,
+  createCircuitBreakerRegistry,
+  withCircuitBreaker,
+  withCircuitBreakerSync,
+  isCircuitOpenError,
+  isCircuitTimeoutError,
+  excludeErrors,
+  httpStatusFailure,
+  type CircuitState,
+  type CircuitBreakerOptions,
+  type CircuitBreakerStats,
+} from './circuit-breaker';
+
 // State machine utilities
 export {
   createStateMachine,
