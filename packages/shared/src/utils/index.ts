@@ -356,6 +356,31 @@ export {
   type RetryAttempt,
 } from './retry-policy';
 
+// Concurrency utilities
+export {
+  Semaphore,
+  Mutex,
+  ReadWriteLock,
+  Barrier,
+  CountDownLatch,
+  Pool,
+  TimeoutError,
+  SemaphoreAcquireError,
+  createSemaphore,
+  createMutex,
+  createReadWriteLock,
+  createBarrier,
+  createCountDownLatch,
+  createPool,
+  mapWithConcurrency,
+  sequence,
+  rateLimit,
+  type SemaphoreOptions,
+  type SemaphoreStats,
+  type MutexOptions,
+  type PoolOptions,
+} from './concurrency';
+
 // State machine utilities
 export {
   createStateMachine,
