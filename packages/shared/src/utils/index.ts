@@ -284,6 +284,46 @@ export {
   fromUnixTimestamp,
 } from './date';
 
+// Math utilities
+export {
+  clamp,
+  round,
+  floor,
+  ceil,
+  truncateDecimals,
+  randomInt,
+  randomFloat,
+  randomBool,
+  randomPick,
+  randomSample,
+  lerp,
+  inverseLerp,
+  mapRange,
+  percentage,
+  fromPercentage,
+  percentageChange,
+  mean,
+  median,
+  mode,
+  variance,
+  standardDeviation,
+  inRange,
+  approximatelyEqual,
+  isPowerOfTwo,
+  isEven,
+  isOdd,
+  isWholeNumber,
+  sign,
+  gcd,
+  lcm,
+  factorial,
+  fibonacci,
+  degreesToRadians,
+  radiansToDegrees,
+  distance,
+  manhattanDistance,
+} from './math';
+
 // String manipulation utilities
 export {
   capitalize,
