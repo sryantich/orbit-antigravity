@@ -485,6 +485,33 @@ export {
   type FingerprintOptions,
 } from './hash';
 
+// Base64 encoding utilities
+export {
+  encode as base64Encode,
+  decode as base64Decode,
+  encodeUrlSafe,
+  decodeUrlSafe,
+  encodeBytes,
+  decodeBytes,
+  encodeBytesUrlSafe,
+  decodeBytesUrlSafe,
+  encodeJson,
+  decodeJson,
+  encodeJsonUrlSafe,
+  decodeJsonUrlSafe,
+  isValidBase64,
+  isValidUrlSafeBase64,
+  tryDecode as tryBase64Decode,
+  tryDecodeUrlSafe,
+  decodeJwtPayload,
+  decodeJwtHeader,
+  isJwtExpired,
+  toDataUri,
+  bytesToDataUri,
+  parseDataUri,
+  parseDataUriToBytes,
+} from './base64';
+
 // State machine utilities
 export {
   createStateMachine,
