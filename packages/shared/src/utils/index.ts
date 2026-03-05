@@ -636,6 +636,48 @@ export {
   type PatchOperation,
 } from './json-pointer';
 
+// Type coercion utilities
+export {
+  toString as coerceToString,
+  toStringOrUndefined,
+  toStringOr,
+  toNumber as coerceToNumber,
+  toNumberOrUndefined,
+  toNumberOr,
+  toInteger,
+  toIntegerOrUndefined,
+  toIntegerOr,
+  toPositive,
+  toNonNegative,
+  toFinite,
+  toBoolean as coerceToBoolean,
+  parseBooleanStrict,
+  toBooleanOr,
+  toArray as coerceToArray,
+  toStringArray,
+  toNumberArray,
+  toDate as coerceToDate,
+  toDateOrUndefined,
+  toDateOr,
+  toUnixTimestamp as coerceToUnixTimestamp,
+  toObject as coerceToObject,
+  toObjectOr,
+  parseJson as parseJsonSafe,
+  parseJsonOr,
+  toJson,
+  toEnum,
+  toEnumOr,
+  toUrl as coerceToUrl,
+  toRegExp,
+  isNullish as isNullishValue,
+  isValidNumber,
+  isValidDate,
+  isPlainObject,
+  isEmptyString,
+  isEmptyArray,
+  isEmptyObject as isEmptyObjectValue,
+} from './coerce';
+
 // State machine utilities
 export {
   createStateMachine,
