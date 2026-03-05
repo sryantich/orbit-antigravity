@@ -715,6 +715,45 @@ export {
   type Schema,
 } from './schema';
 
+// Sorted array and binary search utilities
+export {
+  ascending,
+  descending,
+  stringAscending,
+  stringAscendingIgnoreCase,
+  compareBy as compareByKey,
+  reverseComparator as reverseSortOrder,
+  chainComparators,
+  binarySearch,
+  binarySearchBy,
+  lowerBound,
+  upperBound,
+  equalRange,
+  countEqual,
+  isSorted,
+  isStrictlySorted,
+  sortedInsert,
+  sortedInsertUnique,
+  sortedRemove,
+  sortedRemoveAll,
+  sortedContains,
+  sortedUnique,
+  sortedMerge,
+  sortedUnion,
+  sortedIntersection,
+  sortedDifference,
+  sortedSymmetricDifference,
+  sortedIsSubset,
+  sortedEquals,
+  sortedRange,
+  sortedRangeCount,
+  sortedNearest,
+  SortedArray,
+  createSortedArray,
+  type Comparator as SortComparator,
+  type KeyExtractor,
+} from './sorted';
+
 // State machine utilities
 export {
   createStateMachine,
