@@ -68,6 +68,34 @@ export {
   type ValidationResult,
 } from './validation';
 
+// Option type for handling nullable values
+export {
+  some,
+  none,
+  isSome,
+  isNone,
+  fromNullable,
+  unwrapOption,
+  unwrapOptionOr,
+  unwrapOptionOrElse,
+  mapOption,
+  andThenOption,
+  orOption,
+  orElseOption,
+  filterOption,
+  toNullable,
+  toUndefined,
+  zipOption,
+  allOptions,
+  matchOption,
+  contains,
+  ifSome,
+  ifNone,
+  type Option,
+  type Some,
+  type None,
+} from './option';
+
 // Type guards for runtime type checking
 
 import {
