@@ -7,7 +7,7 @@
 ![Docker](https://img.shields.io/badge/docker-ready-blue)
 ![TypeScript](https://img.shields.io/badge/typescript-5.4-blue)
 ![React](https://img.shields.io/badge/react-18-61dafb)
-![Tests](https://img.shields.io/badge/tests-1116-success)
+![Tests](https://img.shields.io/badge/tests-1149-success)
 
 ## Overview
 
