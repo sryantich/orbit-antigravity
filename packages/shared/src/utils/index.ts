@@ -178,6 +178,30 @@ export {
   type None,
 } from './option';
 
+// Pagination utilities
+export {
+  normalizePaginationParams,
+  calculateOffset,
+  calculateTotalPages,
+  createPaginatedResult,
+  createEmptyPaginatedResult,
+  paginateArray,
+  normalizeCursorParams,
+  encodeCursor,
+  decodeCursor,
+  createCursorPaginatedResult,
+  getPageNumbers,
+  getItemRange,
+  formatItemRange,
+  parsePaginationFromQuery,
+  buildPaginationQuery,
+  parseCursorFromQuery,
+  type PaginationParams,
+  type PaginatedResult,
+  type CursorPaginationParams,
+  type CursorPaginatedResult,
+} from './pagination';
+
 // Type guards for runtime type checking
 
 import {
