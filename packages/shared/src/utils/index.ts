@@ -284,6 +284,22 @@ export {
   fromUnixTimestamp,
 } from './date';
 
+// Caching utilities
+export {
+  Cache,
+  createCache,
+  memoize,
+  memoizeAsync,
+  memoizeMulti,
+  LRUCache,
+  createLRUCache,
+  TTLMap,
+  createTTLMap,
+  type CacheOptions,
+  type CacheEntry,
+  type CacheStats,
+} from './cache';
+
 // Environment configuration utilities
 export {
   parseString,
