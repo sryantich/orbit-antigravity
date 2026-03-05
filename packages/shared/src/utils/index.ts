@@ -74,6 +74,29 @@ export {
   type ValidationResult,
 } from './validation';
 
+// ID generation utilities
+export {
+  randomString,
+  nanoid,
+  cuid,
+  uuid,
+  shortId,
+  timestampId,
+  prefixedId,
+  extractCuidTimestamp,
+  extractTimestampIdTime,
+  extractIdPrefix,
+  isUuidFormat,
+  isCuidFormat,
+  isNanoidFormat,
+  isPrefixedIdFormat,
+  instanceId,
+  agentId,
+  artifactId,
+  sessionId,
+  requestId,
+} from './id';
+
 // Error codes and utilities
 export {
   ErrorCodes,
