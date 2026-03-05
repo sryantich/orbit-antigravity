@@ -65,6 +65,12 @@ export {
   isValidSlug,
   validate,
   createValidator,
+  isValidUUID,
+  isValidCUID,
+  isValidDateString,
+  isValidJSON,
+  isInteger,
+  isSafeInteger,
   type ValidationResult,
 } from './validation';
 

@@ -179,3 +179,88 @@ export function createValidator<T>(
     return { valid: true };
   };
 }
+
+/**
+ * Validate UUID v4 format
+ */
+export function isValidUUID(value: string): ValidationResult {
+  if (isEmpty(value)) {
+    return { valid: false, message: 'UUID is required' };
+  }
+
+  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (!uuidRegex.test(value)) {
+    return { valid: false, message: 'Invalid UUID format' };
+  }
+
+  return { valid: true };
+}
+
+/**
+ * Validate CUID format (used by Prisma)
+ */
+export function isValidCUID(value: string): ValidationResult {
+  if (isEmpty(value)) {
+    return { valid: false, message: 'CUID is required' };
+  }
+
+  // CUIDs start with 'c' and are 25 characters long
+  const cuidRegex = /^c[a-z0-9]{24}$/;
+  if (!cuidRegex.test(value)) {
+    return { valid: false, message: 'Invalid CUID format' };
+  }
+
+  return { valid: true };
+}
+
+/**
+ * Validate ISO 8601 date string format
+ */
+export function isValidDateString(value: string): ValidationResult {
+  if (isEmpty(value)) {
+    return { valid: false, message: 'Date is required' };
+  }
+
+  const date = new Date(value);
+  if (isNaN(date.getTime())) {
+    return { valid: false, message: 'Invalid date format' };
+  }
+
+  return { valid: true };
+}
+
+/**
+ * Validate JSON string
+ */
+export function isValidJSON(value: string): ValidationResult {
+  if (isEmpty(value)) {
+    return { valid: false, message: 'JSON is required' };
+  }
+
+  try {
+    JSON.parse(value);
+    return { valid: true };
+  } catch {
+    return { valid: false, message: 'Invalid JSON format' };
+  }
+}
+
+/**
+ * Validate integer (no decimal places)
+ */
+export function isInteger(value: number): ValidationResult {
+  if (!Number.isInteger(value)) {
+    return { valid: false, message: 'Must be a whole number' };
+  }
+  return { valid: true };
+}
+
+/**
+ * Validate safe integer (within JavaScript's safe integer range)
+ */
+export function isSafeInteger(value: number): ValidationResult {
+  if (!Number.isSafeInteger(value)) {
+    return { valid: false, message: 'Number is outside safe integer range' };
+  }
+  return { valid: true };
+}

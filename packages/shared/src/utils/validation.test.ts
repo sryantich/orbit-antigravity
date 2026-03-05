@@ -15,6 +15,12 @@ import {
   isValidSlug,
   validate,
   createValidator,
+  isValidUUID,
+  isValidCUID,
+  isValidDateString,
+  isValidJSON,
+  isInteger,
+  isSafeInteger,
 } from './validation';
 
 describe('isEmpty', () => {
@@ -315,5 +321,137 @@ describe('createValidator', () => {
       message: 'Must be at least 8 characters',
     });
     expect(validatePassword('validpassword')).toEqual({ valid: true });
+  });
+});
+
+describe('isValidUUID', () => {
+  it('returns invalid for empty UUID', () => {
+    expect(isValidUUID('')).toEqual({ valid: false, message: 'UUID is required' });
+  });
+
+  it('returns valid for correct UUID v4 format', () => {
+    expect(isValidUUID('550e8400-e29b-41d4-a716-446655440000')).toEqual({ valid: true });
+    expect(isValidUUID('f47ac10b-58cc-4372-a567-0e02b2c3d479')).toEqual({ valid: true });
+  });
+
+  it('returns valid for uppercase UUIDs', () => {
+    expect(isValidUUID('550E8400-E29B-41D4-A716-446655440000')).toEqual({ valid: true });
+  });
+
+  it('returns invalid for incorrect UUID format', () => {
+    expect(isValidUUID('not-a-uuid')).toEqual({ valid: false, message: 'Invalid UUID format' });
+    expect(isValidUUID('550e8400-e29b-31d4-a716-446655440000')).toEqual({
+      valid: false,
+      message: 'Invalid UUID format',
+    }); // v3 not v4
+    expect(isValidUUID('550e8400e29b41d4a716446655440000')).toEqual({
+      valid: false,
+      message: 'Invalid UUID format',
+    }); // no dashes
+  });
+});
+
+describe('isValidCUID', () => {
+  it('returns invalid for empty CUID', () => {
+    expect(isValidCUID('')).toEqual({ valid: false, message: 'CUID is required' });
+  });
+
+  it('returns valid for correct CUID format', () => {
+    expect(isValidCUID('cjld2cjxh0000qzrmn831i7rn')).toEqual({ valid: true });
+    expect(isValidCUID('cm1abc2de0000fg3h4i5j6k7l')).toEqual({ valid: true });
+  });
+
+  it('returns invalid for incorrect CUID format', () => {
+    expect(isValidCUID('not-a-cuid')).toEqual({ valid: false, message: 'Invalid CUID format' });
+    expect(isValidCUID('xjld2cjxh0000qzrmn831i7rn')).toEqual({
+      valid: false,
+      message: 'Invalid CUID format',
+    }); // doesn't start with c
+    expect(isValidCUID('cjld2cjxh0000')).toEqual({
+      valid: false,
+      message: 'Invalid CUID format',
+    }); // too short
+  });
+});
+
+describe('isValidDateString', () => {
+  it('returns invalid for empty date', () => {
+    expect(isValidDateString('')).toEqual({ valid: false, message: 'Date is required' });
+  });
+
+  it('returns valid for ISO 8601 format', () => {
+    expect(isValidDateString('2024-01-15')).toEqual({ valid: true });
+    expect(isValidDateString('2024-01-15T10:30:00Z')).toEqual({ valid: true });
+    expect(isValidDateString('2024-01-15T10:30:00.000Z')).toEqual({ valid: true });
+  });
+
+  it('returns invalid for incorrect date format', () => {
+    expect(isValidDateString('not-a-date')).toEqual({
+      valid: false,
+      message: 'Invalid date format',
+    });
+    expect(isValidDateString('2024-13-45')).toEqual({
+      valid: false,
+      message: 'Invalid date format',
+    }); // invalid month/day
+  });
+});
+
+describe('isValidJSON', () => {
+  it('returns invalid for empty JSON', () => {
+    expect(isValidJSON('')).toEqual({ valid: false, message: 'JSON is required' });
+  });
+
+  it('returns valid for correct JSON', () => {
+    expect(isValidJSON('{"key": "value"}')).toEqual({ valid: true });
+    expect(isValidJSON('[1, 2, 3]')).toEqual({ valid: true });
+    expect(isValidJSON('"string"')).toEqual({ valid: true });
+    expect(isValidJSON('123')).toEqual({ valid: true });
+    expect(isValidJSON('null')).toEqual({ valid: true });
+  });
+
+  it('returns invalid for incorrect JSON', () => {
+    expect(isValidJSON('{key: value}')).toEqual({ valid: false, message: 'Invalid JSON format' });
+    expect(isValidJSON('undefined')).toEqual({ valid: false, message: 'Invalid JSON format' });
+    expect(isValidJSON('{incomplete')).toEqual({ valid: false, message: 'Invalid JSON format' });
+  });
+});
+
+describe('isInteger', () => {
+  it('returns valid for integers', () => {
+    expect(isInteger(42)).toEqual({ valid: true });
+    expect(isInteger(0)).toEqual({ valid: true });
+    expect(isInteger(-5)).toEqual({ valid: true });
+  });
+
+  it('returns invalid for non-integers', () => {
+    expect(isInteger(3.14)).toEqual({ valid: false, message: 'Must be a whole number' });
+    expect(isInteger(0.5)).toEqual({ valid: false, message: 'Must be a whole number' });
+  });
+});
+
+describe('isSafeInteger', () => {
+  it('returns valid for safe integers', () => {
+    expect(isSafeInteger(42)).toEqual({ valid: true });
+    expect(isSafeInteger(Number.MAX_SAFE_INTEGER)).toEqual({ valid: true });
+    expect(isSafeInteger(Number.MIN_SAFE_INTEGER)).toEqual({ valid: true });
+  });
+
+  it('returns invalid for unsafe integers', () => {
+    expect(isSafeInteger(Number.MAX_SAFE_INTEGER + 1)).toEqual({
+      valid: false,
+      message: 'Number is outside safe integer range',
+    });
+    expect(isSafeInteger(Number.MIN_SAFE_INTEGER - 1)).toEqual({
+      valid: false,
+      message: 'Number is outside safe integer range',
+    });
+  });
+
+  it('returns invalid for non-integers', () => {
+    expect(isSafeInteger(3.14)).toEqual({
+      valid: false,
+      message: 'Number is outside safe integer range',
+    });
   });
 });
