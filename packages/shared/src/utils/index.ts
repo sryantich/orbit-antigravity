@@ -284,6 +284,32 @@ export {
   fromUnixTimestamp,
 } from './date';
 
+// Logger utilities
+export {
+  Logger,
+  createLogger,
+  createJsonLogger,
+  createPrettyLogger,
+  createSilentLogger,
+  defaultTimestamp,
+  formatJson,
+  formatPretty,
+  consoleOutput,
+  silentOutput,
+  extractErrorInfo,
+  parseLogLevel,
+  getLogLevelFromEnv,
+  redactSensitive,
+  createRequestContext,
+  type LogLevel,
+  type LogContext,
+  type LogEntry,
+  type ErrorInfo,
+  type LoggerOptions,
+  type LogFormatters,
+  type LogOutput,
+} from './logger';
+
 // Math utilities
 export {
   clamp,
