@@ -74,6 +74,42 @@ export {
   type ValidationResult,
 } from './validation';
 
+// Collection utilities for objects and arrays
+export {
+  pick,
+  omit,
+  clone,
+  deepClone,
+  isEmptyObject,
+  get,
+  set,
+  merge,
+  mapValues,
+  filterObject,
+  chunk,
+  unique,
+  uniqueBy,
+  groupBy,
+  partition,
+  first,
+  last,
+  range,
+  flatten,
+  flattenDeep,
+  zip,
+  sortBy,
+  countBy,
+  sum,
+  sumBy,
+  average,
+  min,
+  max,
+  shuffle,
+  take,
+  takeLast,
+  compact,
+} from './collections';
+
 // Option type for handling nullable values
 export {
   some,
