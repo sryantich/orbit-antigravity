@@ -126,21 +126,21 @@ jobs:
           service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
 
       - name: Deploy API to Cloud Run
-        uses: google-github-actions/deploy-cloudrun@v2
+        uses: google-github-actions/deploy-cloudrun@v3
         with:
           service: orbit-api
           region: ${{ env.GCP_REGION }}
           image: ${{ needs.build-and-push.outputs.api_image }}
 
       - name: Deploy Orchestrator to Cloud Run
-        uses: google-github-actions/deploy-cloudrun@v2
+        uses: google-github-actions/deploy-cloudrun@v3
         with:
           service: orbit-orchestrator
           region: ${{ env.GCP_REGION }}
           image: ${{ needs.build-and-push.outputs.orchestrator_image }}
 
       - name: Deploy Web to Cloud Run
-        uses: google-github-actions/deploy-cloudrun@v2
+        uses: google-github-actions/deploy-cloudrun@v3
         with:
           service: orbit-web
           region: ${{ env.GCP_REGION }}
@@ -167,7 +167,7 @@ jobs:
           service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
 
       - name: Deploy API to Cloud Run (Production)
-        uses: google-github-actions/deploy-cloudrun@v2
+        uses: google-github-actions/deploy-cloudrun@v3
         with:
           service: orbit-api
           region: ${{ env.GCP_REGION }}
@@ -175,7 +175,7 @@ jobs:
           tag: production
 
       - name: Deploy Orchestrator to Cloud Run (Production)
-        uses: google-github-actions/deploy-cloudrun@v2
+        uses: google-github-actions/deploy-cloudrun@v3
         with:
           service: orbit-orchestrator
           region: ${{ env.GCP_REGION }}
@@ -183,7 +183,7 @@ jobs:
           tag: production
 
       - name: Deploy Web to Cloud Run (Production)
-        uses: google-github-actions/deploy-cloudrun@v2
+        uses: google-github-actions/deploy-cloudrun@v3
         with:
           service: orbit-web
           region: ${{ env.GCP_REGION }}
