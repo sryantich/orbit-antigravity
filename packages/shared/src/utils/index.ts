@@ -321,6 +321,41 @@ export {
   type CircuitBreakerStats,
 } from './circuit-breaker';
 
+// Retry policy utilities
+export {
+  RetryPolicy,
+  RetryExhaustedError,
+  RetryTimeoutError,
+  createRetryPolicy,
+  createExponentialBackoff,
+  createExponentialBackoffWithJitter,
+  createFixedRetry,
+  createLinearBackoff,
+  withRetryPolicy,
+  withExponentialBackoff,
+  fixedBackoff,
+  linearBackoff,
+  exponentialBackoff,
+  fibonacciBackoff,
+  applyJitter,
+  applyFullJitter,
+  applyEqualJitter,
+  applyDecorrelatedJitter,
+  calculateDelay,
+  isRetryExhaustedError,
+  isRetryTimeoutError,
+  retryableHttpStatuses,
+  retryableErrors,
+  nonRetryableErrors,
+  allRetryable,
+  anyRetryable,
+  limitedRetries,
+  type BackoffStrategy,
+  type RetryPolicyOptions,
+  type RetryResult,
+  type RetryAttempt,
+} from './retry-policy';
+
 // State machine utilities
 export {
   createStateMachine,
