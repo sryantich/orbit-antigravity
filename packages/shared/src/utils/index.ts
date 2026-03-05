@@ -678,6 +678,43 @@ export {
   isEmptyObject as isEmptyObjectValue,
 } from './coerce';
 
+// Schema validation utilities
+export {
+  string as schemaString,
+  number as schemaNumber,
+  integer as schemaInteger,
+  boolean as schemaBoolean,
+  array as schemaArray,
+  object as schemaObject,
+  enumOf,
+  literal,
+  optional as schemaOptional,
+  nullable as schemaNullable,
+  withDefault as schemaWithDefault,
+  validate as validateSchema,
+  validateOrThrow,
+  isValid as isSchemaValid,
+  applyDefaults as applySchemaDefaults,
+  stripUnknown,
+  formatErrors,
+  getFirstError,
+  email as schemaEmail,
+  url as schemaUrl,
+  uuid as schemaUuid,
+  dateString as schemaDateString,
+  nonEmptyString as schemaNonEmptyString,
+  positiveInteger as schemaPositiveInteger,
+  nonNegativeInteger as schemaNonNegativeInteger,
+  oneOf,
+  allOf,
+  when as schemaWhen,
+  type SchemaType,
+  type ValidationError,
+  type ValidationResult,
+  type SchemaDefinition,
+  type Schema,
+} from './schema';
+
 // State machine utilities
 export {
   createStateMachine,
