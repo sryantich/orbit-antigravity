@@ -454,6 +454,37 @@ export {
   type QueueEvent,
 } from './queue';
 
+// Hash and fingerprint utilities
+export {
+  djb2,
+  fnv1a,
+  murmur3,
+  toHex,
+  stringToHex,
+  hexToString,
+  serialize,
+  fingerprint,
+  strongFingerprint,
+  fingerprintEquals,
+  contentHash,
+  contentKey,
+  fileContentHash,
+  checksum,
+  xorChecksum,
+  luhn,
+  validateLuhn,
+  randomHash,
+  combineHashes,
+  isValidHash,
+  normalizeHash,
+  hashEquals,
+  structureFingerprint,
+  sameStructure,
+  type HashAlgorithm,
+  type HashOptions,
+  type FingerprintOptions,
+} from './hash';
+
 // State machine utilities
 export {
   createStateMachine,
