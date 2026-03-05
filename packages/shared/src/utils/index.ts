@@ -284,6 +284,24 @@ export {
   fromUnixTimestamp,
 } from './date';
 
+// Rate limiter utilities
+export {
+  FixedWindowRateLimiter,
+  SlidingWindowRateLimiter,
+  TokenBucketRateLimiter,
+  createFixedWindowLimiter,
+  createSlidingWindowLimiter,
+  createTokenBucketLimiter,
+  withRateLimit,
+  withRateLimitAsync,
+  formatRateLimitHeaders,
+  parseRateLimit,
+  type RateLimiterOptions,
+  type RateLimitResult,
+  type RateLimiterState,
+  type TokenBucketOptions,
+} from './rate-limiter';
+
 // State machine utilities
 export {
   createStateMachine,
