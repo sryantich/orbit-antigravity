@@ -74,6 +74,23 @@ export {
   type ValidationResult,
 } from './validation';
 
+// Error codes and utilities
+export {
+  ErrorCodes,
+  ErrorMessages,
+  ErrorHttpStatus,
+  createError,
+  createErrorWithCause,
+  isAppError,
+  getHttpStatus,
+  getErrorMessage,
+  createValidationError,
+  createNotFoundError,
+  createAuthError,
+  type ErrorCode,
+  type AppError,
+} from './errors';
+
 // Collection utilities for objects and arrays
 export {
   pick,
