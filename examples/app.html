@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Antigravity Mobile Orchestrator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        ag: {
+                            bg: '#181818',
+                            surface: '#252526',
+                            border: '#3c3c3c',
+                            accent: '#8ab4f8',
+                            accentHover: '#aecbfa',
+                            success: '#81c995',
+                            warning: '#fde293',
+                            error: '#f28b82',
+                            text: '#cccccc',
+                            textMuted: '#858585'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"Fira Code"', 'Consolas', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #1e1e1e; /* VS Code default dark */
+            color: #cccccc;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #424242;
+            border-radius: 4px;
+        }
+
+        /* Mobile Container Simulation for Desktop view */
+        @media (min-width: 640px) {
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                background-color: #000;
+            }
+            #app-container {
+                width: 390px;
+                height: 844px;
+                border-radius: 40px;
+                border: 8px solid #333;
+                overflow: hidden;
+                position: relative;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            }
+        }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .code-block {
+            background-color: #1e1e1e;
+            border: 1px solid #3c3c3c;
+        }
+        
+        .toast {
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+            transform: translateY(100%);
+            opacity: 0;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Pulse animation for active agents */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(138, 180, 248, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(138, 180, 248, 0); }
+            100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(138, 180, 248, 0); }
+        }
+        .status-pulse {
+            animation: pulse-ring 2s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-ag-accent selection:text-gray-900">
+
+    <div id="app-container" class="bg-ag-bg w-full h-screen flex flex-col relative">
+        
+        <!-- Header -->
+        <header class="pt-12 pb-4 px-6 bg-ag-surface border-b border-ag-border flex justify-between items-center z-10">
+            <div>
+                <h1 class="text-lg font-semibold text-gray-100 flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-ag-accent"></i>
+                    Antigravity
+                </h1>
+                <p class="text-xs text-ag-textMuted font-mono mt-1">us-central1-a • Connected</p>
+            </div>
+            <button class="w-8 h-8 rounded-full bg-ag-bg border border-ag-border flex items-center justify-center relative">
+                <i class="fa-regular fa-bell text-sm"></i>
+                <span class="absolute top-0 right-0 w-2 h-2 bg-ag-error rounded-full"></span>
+            </button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto overflow-x-hidden relative pb-24">
+            
+            <!-- View 1: Manager (Active Agents) -->
+            <div id="view-manager" class="tab-content active p-4 space-y-4">
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-100">Agent Manager</h2>
+                        <p class="text-sm text-ag-textMuted">Orchestrating 2 active tasks</p>
+                    </div>
+                    <button onclick="switchTab('spawn')" class="bg-ag-accent text-gray-900 px-3 py-1.5 rounded-md text-sm font-medium hover:bg-ag-accentHover transition-colors">
+                        <i class="fa-solid fa-plus mr-1"></i> Task
+                    </button>
+                </div>
+
+                <!-- Agent Card 1 -->
+                <div class="bg-ag-surface rounded-xl border border-ag-border p-4 shadow-sm">
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-[#1e1e1e] border border-ag-border flex items-center justify-center">
+                                <i class="fa-solid fa-wand-magic-sparkles text-ag-accent"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-100">Auth Module Refactor</h3>
+                                <p class="text-xs text-ag-textMuted font-mono">Agent-04A • Gemini 3 Pro</p>
+                            </div>
+                        </div>
+                        <span class="flex items-center gap-1.5 px-2 py-1 rounded text-[10px] font-mono bg-ag-warning/10 text-ag-warning border border-ag-warning/20">
+                            <i class="fa-solid fa-circle text-[6px]"></i> AWAITING APPROVAL
+                        </span>
+                    </div>
+                    <p class="text-sm text-ag-text mb-4">Implementation plan generated. Ready to modify 4 files across /src/auth.</p>
+                    
+                    <div class="bg-[#1e1e1e] rounded-lg p-3 border border-ag-border mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs text-ag-textMuted font-mono"><i class="fa-regular fa-file-code mr-1"></i>Plan Artifact</span>
+                            <button onclick="switchTab('artifacts')" class="text-ag-accent text-xs hover:underline">Review &rarr;</button>
+                        </div>
+                        <div class="w-full bg-ag-border rounded-full h-1.5 mb-1">
+                            <div class="bg-ag-warning h-1.5 rounded-full" style="width: 25%"></div>
+                        </div>
+                        <p class="text-[10px] text-ag-textMuted text-right">Step 1/4</p>
+                    </div>
+                </div>
+
+                <!-- Agent Card 2 -->
+                <div class="bg-ag-surface rounded-xl border border-ag-border p-4 shadow-sm">
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-[#1e1e1e] border border-ag-border flex items-center justify-center">
+                                <i class="fa-solid fa-globe text-ag-success"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-100">E2E Browser Tests</h3>
+                                <p class="text-xs text-ag-textMuted font-mono">SubAgent-B • UI Validation</p>
+                            </div>
+                        </div>
+                        <span class="flex items-center gap-1.5 px-2 py-1 rounded text-[10px] font-mono bg-ag-success/10 text-ag-success border border-ag-success/20">
+                            <div class="w-2 h-2 rounded-full bg-ag-success status-pulse"></div> RUNNING
+                        </span>
+                    </div>
+                    <p class="text-sm text-ag-text mb-4">Navigating DOM to verify checkout flow interactions.</p>
+                    
+                    <div class="flex items-center gap-2 text-xs font-mono text-ag-textMuted bg-[#1e1e1e] p-2 rounded border border-ag-border">
+                        <i class="fa-solid fa-terminal text-ag-accent"></i>
+                        <span class="truncate">puppeteer > page.click('#checkout-btn')</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View 2: Artifacts (Approval Flow) -->
+            <div id="view-artifacts" class="tab-content p-4">
+                <div class="flex items-center gap-3 mb-6">
+                    <button onclick="switchTab('manager')" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-ag-surface transition-colors">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-100">Review Artifact</h2>
+                        <p class="text-xs text-ag-textMuted font-mono">Auth Module Refactor</p>
+                    </div>
+                </div>
+
+                <div class="bg-ag-surface rounded-xl border border-ag-border overflow-hidden flex flex-col h-[60vh]">
+                    <!-- Artifact Header -->
+                    <div class="px-4 py-3 border-b border-ag-border flex justify-between items-center bg-[#1e1e1e]">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-code-compare text-ag-textMuted"></i>
+                            <span class="text-sm font-mono text-gray-200">Implementation_Plan.json</span>
+                        </div>
+                        <span class="text-xs bg-ag-border px-2 py-1 rounded text-ag-text">Diff View</span>
+                    </div>
+                    
+                    <!-- Artifact Content (Code Mockup) -->
+                    <div class="p-4 overflow-y-auto flex-1 font-mono text-xs leading-relaxed code-block">
+<span class="text-ag-textMuted">@@ -15,7 +15,12 @@</span>
+<span class="text-gray-400"> export const login = async (req, res) => {</span>
+<span class="text-ag-error bg-ag-error/10 block">-  const token = generateJWT(user);</span>
+<span class="text-ag-error bg-ag-error/10 block">-  return res.json({ token });</span>
+<span class="text-ag-success bg-ag-success/10 block">+  // Agent generated: Upgraded to OAuth2 flow</span>
+<span class="text-ag-success bg-ag-success/10 block">+  const session = await createOAuthSession(user.id);</span>
+<span class="text-ag-success bg-ag-success/10 block">+  res.cookie('session_id', session.id, {</span>
+<span class="text-ag-success bg-ag-success/10 block">+    httpOnly: true,</span>
+<span class="text-ag-success bg-ag-success/10 block">+    secure: process.env.NODE_ENV === 'production'</span>
+<span class="text-ag-success bg-ag-success/10 block">+  });</span>
+<span class="text-ag-success bg-ag-success/10 block">+  return res.redirect('/dashboard');</span>
+<span class="text-gray-400"> }</span>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="p-4 border-t border-ag-border bg-ag-surface flex gap-3">
+                        <button onclick="rejectArtifact()" class="flex-1 py-2.5 rounded-lg border border-ag-border text-gray-300 font-medium text-sm hover:bg-[#1e1e1e] transition-colors">
+                            <i class="fa-solid fa-xmark mr-1"></i> Reject
+                        </button>
+                        <button id="approve-btn" onclick="approveArtifact()" class="flex-1 py-2.5 rounded-lg bg-ag-accent text-gray-900 font-medium text-sm hover:bg-ag-accentHover transition-colors flex justify-center items-center gap-2">
+                            <i class="fa-solid fa-check"></i> Approve Plan
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View 3: Instances -->
+            <div id="view-instances" class="tab-content p-4 space-y-4">
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-100">Instances</h2>
+                        <p class="text-sm text-ag-textMuted">Containerized environments</p>
+                    </div>
+                    <button onclick="deployInstance()" class="w-8 h-8 rounded-full bg-ag-surface border border-ag-border flex justify-center items-center text-ag-text hover:text-ag-accent transition-colors">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </button>
+                </div>
+
+                <div class="bg-ag-surface rounded-xl border border-ag-success/30 p-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-ag-success"></div>
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-sm font-semibold text-gray-100 font-mono">dev-env-alpha</h3>
+                        <span class="text-[10px] text-ag-success px-2 py-0.5 rounded-full border border-ag-success/30 bg-ag-success/10">Active</span>
+                    </div>
+                    <p class="text-xs text-ag-textMuted mb-3">Google Cloud Run • 2 vCPU • 4GB RAM</p>
+                    <div class="flex gap-2">
+                        <span class="text-[10px] bg-[#1e1e1e] border border-ag-border px-2 py-1 rounded text-ag-text"><i class="fa-brands fa-docker mr-1 text-[#2496ed]"></i>ag-remote:latest</span>
+                        <span class="text-[10px] bg-[#1e1e1e] border border-ag-border px-2 py-1 rounded text-ag-text"><i class="fa-solid fa-network-wired mr-1"></i>MCP Active</span>
+                    </div>
+                </div>
+
+                <div class="bg-ag-bg rounded-xl border border-ag-border border-dashed p-6 text-center opacity-60">
+                    <div class="w-10 h-10 rounded-full bg-ag-surface border border-ag-border mx-auto flex justify-center items-center mb-3">
+                        <i class="fa-solid fa-box text-ag-textMuted"></i>
+                    </div>
+                    <h3 class="text-sm font-medium text-gray-300 mb-1">No standby instances</h3>
+                    <p class="text-xs text-ag-textMuted">Deploy a new headless workspace</p>
+                </div>
+            </div>
+
+            <!-- View 4: Spawn Agent Task -->
+            <div id="view-spawn" class="tab-content p-4">
+                <div class="flex items-center gap-3 mb-6">
+                    <button onclick="switchTab('manager')" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-ag-surface transition-colors">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-100">Deploy Agent</h2>
+                        <p class="text-xs text-ag-textMuted font-mono">Target: dev-env-alpha</p>
+                    </div>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- Task Prompt Input -->
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-2 uppercase tracking-wider">Directive / Prompt</label>
+                        <div class="bg-ag-surface rounded-xl border border-ag-border overflow-hidden focus-within:border-ag-accent transition-colors">
+                            <textarea rows="4" class="w-full bg-transparent text-sm text-gray-100 p-3 focus:outline-none resize-none" placeholder="e.g., Build a new API endpoint for user profile image uploads to Cloud Storage..."></textarea>
+                            <div class="bg-[#1e1e1e] px-3 py-2 border-t border-ag-border flex justify-between items-center">
+                                <span class="text-[10px] text-ag-textMuted font-mono"><i class="fa-solid fa-robot mr-1"></i>Gemini 3 Pro</span>
+                                <button class="text-ag-textMuted hover:text-gray-200"><i class="fa-solid fa-paperclip text-sm"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Context / MCP Attachments -->
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-2 uppercase tracking-wider">Attach Context (MCP)</label>
+                        <div class="space-y-2">
+                            <!-- Selected Context 1 -->
+                            <div class="flex items-center justify-between bg-ag-surface border border-ag-border p-3 rounded-lg">
+                                <div class="flex items-center gap-3">
+                                    <div class="text-[#fbbc04]"><i class="fa-brands fa-google-drive"></i></div>
+                                    <div>
+                                        <div class="text-sm text-gray-200">API_Specs_v2.pdf</div>
+                                        <div class="text-[10px] text-ag-textMuted font-mono">Google Drive MCP</div>
+                                    </div>
+                                </div>
+                                <button class="text-ag-textMuted hover:text-ag-error"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <!-- Add Context Button -->
+                            <button class="w-full py-2.5 rounded-lg border border-ag-border border-dashed text-ag-textMuted text-sm font-medium hover:bg-ag-surface transition-colors flex justify-center items-center gap-2">
+                                <i class="fa-solid fa-plus"></i> Add Database or File
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Advanced Settings -->
+                    <div class="pt-2">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-gray-300 font-medium">Auto-Approve Safe Actions</span>
+                            <div class="w-10 h-5 bg-ag-accent rounded-full relative cursor-pointer">
+                                <div class="absolute right-1 top-1 w-3 h-3 bg-gray-900 rounded-full"></div>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-ag-textMuted">Agent will not pause for approval on non-destructive shell commands and read operations.</p>
+                    </div>
+
+                    <!-- Deploy Action -->
+                    <div class="pt-4">
+                        <button onclick="deployNewAgent()" class="w-full py-3.5 rounded-xl bg-ag-accent text-gray-900 font-bold text-sm hover:bg-ag-accentHover transition-colors flex justify-center items-center gap-2 shadow-[0_0_15px_rgba(138,180,248,0.2)]">
+                            <i class="fa-solid fa-rocket"></i> Dispatch Agent
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="absolute bottom-0 w-full bg-ag-surface/95 backdrop-blur border-t border-ag-border px-6 py-4 pb-8 z-20 flex justify-between items-center">
+            <button onclick="switchTab('instances')" class="nav-btn flex flex-col items-center gap-1 text-ag-textMuted hover:text-gray-200 transition-colors" data-target="instances">
+                <i class="fa-solid fa-server text-lg"></i>
+                <span class="text-[10px] font-medium">Instances</span>
+            </button>
+            <button onclick="switchTab('manager')" class="nav-btn flex flex-col items-center gap-1 text-ag-accent transition-colors" data-target="manager">
+                <i class="fa-solid fa-microchip text-lg"></i>
+                <span class="text-[10px] font-medium">Manager</span>
+            </button>
+            <button onclick="switchTab('artifacts')" class="nav-btn relative flex flex-col items-center gap-1 text-ag-textMuted hover:text-gray-200 transition-colors" data-target="artifacts">
+                <i class="fa-solid fa-clipboard-check text-lg"></i>
+                <span class="absolute -top-1 -right-1 w-3 h-3 bg-ag-warning rounded-full border-2 border-ag-surface"></span>
+                <span class="text-[10px] font-medium">Artifacts</span>
+            </button>
+            <button onclick="showToast('Settings not configured for this mockup.')" class="nav-btn flex flex-col items-center gap-1 text-ag-textMuted hover:text-gray-200 transition-colors" data-target="settings">
+                <i class="fa-solid fa-gear text-lg"></i>
+                <span class="text-[10px] font-medium">Settings</span>
+            </button>
+        </nav>
+
+        <!-- Custom Toast Notification -->
+        <div id="toast" class="toast absolute bottom-24 left-4 right-4 bg-[#1e1e1e] border border-ag-border text-sm text-gray-200 px-4 py-3 rounded-lg shadow-xl flex items-center gap-3 z-50">
+            <i class="fa-solid fa-circle-info text-ag-accent"></i>
+            <span id="toast-message">Notification message</span>
+        </div>
+
+    </div>
+
+    <script>
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all views
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            // Show target view
+            document.getElementById(`view-${tabId}`).classList.add('active');
+            
+            // Update nav styling
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                if(el.dataset.target === tabId) {
+                    el.classList.remove('text-ag-textMuted');
+                    el.classList.add('text-ag-accent');
+                } else {
+                    el.classList.add('text-ag-textMuted');
+                    el.classList.remove('text-ag-accent');
+                }
+            });
+        }
+
+        // Action Handlers
+        function approveArtifact() {
+            const btn = document.getElementById('approve-btn');
+            const originalContent = btn.innerHTML;
+            
+            // Loading state
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Syncing...';
+            btn.classList.add('opacity-80');
+            
+            setTimeout(() => {
+                showToast("Plan Approved. Agent has resumed execution.");
+                btn.innerHTML = '<i class="fa-solid fa-check-double"></i> Approved';
+                btn.classList.remove('bg-ag-accent', 'text-gray-900');
+                btn.classList.add('bg-ag-success/20', 'text-ag-success', 'border', 'border-ag-success/30');
+                
+                setTimeout(() => {
+                    switchTab('manager');
+                    // Reset button for mockup replayability
+                    setTimeout(() => {
+                        btn.innerHTML = originalContent;
+                        btn.className = 'flex-1 py-2.5 rounded-lg bg-ag-accent text-gray-900 font-medium text-sm hover:bg-ag-accentHover transition-colors flex justify-center items-center gap-2';
+                    }, 500);
+                }, 1500);
+            }, 800);
+        }
+
+        function rejectArtifact() {
+            showToast("Plan Rejected. Feedback sent to agent.");
+            setTimeout(() => switchTab('manager'), 1000);
+        }
+
+        function deployInstance() {
+            showToast("Provisioning new Antigravity container on Google Cloud Run...");
+        }
+
+        function deployNewAgent() {
+            const btn = document.querySelector('#view-spawn button.bg-ag-accent');
+            const originalContent = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Initializing Agent...';
+            
+            setTimeout(() => {
+                showToast("Agent dispatched to dev-env-alpha successfully.");
+                btn.innerHTML = originalContent;
+                switchTab('manager');
+            }, 1200);
+        }
+
+        // Toast Notification System
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = message;
+            
+            toast.classList.add('show');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String     @id @default(cuid())
+  email      String     @unique
+  keycloakId String     @unique @map("keycloak_id")
+  instances  Instance[]
+  agents     Agent[]
+  createdAt  DateTime   @default(now()) @map("created_at")
+
+  @@map("users")
+}
+
+model Instance {
+  id          String         @id @default(cuid())
+  name        String
+  containerId String?        @map("container_id")
+  status      InstanceStatus @default(PROVISIONING)
+  region      String         @default("us-central1")
+  userId      String         @map("user_id")
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  agents      Agent[]
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@map("instances")
+}
+
+model Agent {
+  id         String      @id @default(cuid())
+  name       String
+  prompt     String      @db.Text
+  status     AgentStatus @default(PENDING)
+  instanceId String      @map("instance_id")
+  instance   Instance    @relation(fields: [instanceId], references: [id], onDelete: Cascade)
+  userId     String      @map("user_id")
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  artifacts  Artifact[]
+  createdAt  DateTime    @default(now()) @map("created_at")
+  updatedAt  DateTime    @updatedAt @map("updated_at")
+
+  @@index([instanceId])
+  @@index([userId])
+  @@map("agents")
+}
+
+model Artifact {
+  id        String         @id @default(cuid())
+  type      ArtifactType
+  content   Json
+  status    ArtifactStatus @default(PENDING)
+  agentId   String         @map("agent_id")
+  agent     Agent          @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  createdAt DateTime       @default(now()) @map("created_at")
+
+  @@index([agentId])
+  @@map("artifacts")
+}
+
+enum InstanceStatus {
+  PROVISIONING
+  RUNNING
+  STOPPED
+  ERROR
+}
+
+enum AgentStatus {
+  PENDING
+  RUNNING
+  AWAITING_APPROVAL
+  COMPLETED
+  FAILED
+}
+
+enum ArtifactType {
+  PLAN
+  DIFF
+  SCREENSHOT
+  LOG
+}
+
+enum ArtifactStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}

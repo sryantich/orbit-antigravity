@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-ag-bg text-ag-text;
+  }
+
+  /* Safe area insets for PWA */
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 12px);
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 8px);
+  }
+
+  .pl-safe {
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .pr-safe {
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ag-border rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ag-textMuted;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ag-accent focus:ring-offset-2 focus:ring-offset-ag-bg;
+  }
+
+  .btn-primary {
+    @apply btn bg-ag-accent text-gray-900 hover:bg-ag-accentHover;
+  }
+
+  .btn-secondary {
+    @apply btn bg-ag-surface border border-ag-border text-ag-text hover:bg-ag-border;
+  }
+
+  .card {
+    @apply bg-ag-surface rounded-xl border border-ag-border p-4;
+  }
+
+  .input {
+    @apply w-full bg-ag-surface border border-ag-border rounded-lg px-4 py-2 text-ag-text placeholder-ag-textMuted focus:outline-none focus:border-ag-accent focus:ring-1 focus:ring-ag-accent transition-colors;
+  }
+}

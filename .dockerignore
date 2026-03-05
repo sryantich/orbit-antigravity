@@ -1,0 +1,50 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build outputs
+dist
+build
+.next
+out
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# Git
+.git
+.gitignore
+
+# Testing
+coverage
+test-results
+playwright-report
+.nyc_output
+
+# Documentation
+docs
+*.md
+!README.md
+
+# Misc
+.DS_Store
+*.log
+tmp
+.cache
+
+# Terraform
+infra/terraform/.terraform
+infra/terraform/*.tfstate*
+infra/terraform/*.tfvars
+
+# Local configs
+.claude
+*.local.*

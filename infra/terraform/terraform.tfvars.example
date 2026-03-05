@@ -1,0 +1,19 @@
+# Copy this file to terraform.tfvars and fill in your values
+
+project_id  = "your-gcp-project-id"
+region      = "us-central1"
+environment = "development"
+
+# Database tier (use larger for production)
+# db-f1-micro, db-g1-small, db-custom-1-3840, etc.
+db_tier = "db-f1-micro"
+
+# Container images (leave empty to use default from Artifact Registry)
+api_image          = ""
+web_image          = ""
+orchestrator_image = ""
+
+# Keycloak configuration
+keycloak_url       = "https://auth.yourdomain.com"
+keycloak_realm     = "orbit"
+keycloak_client_id = "orbit-web"

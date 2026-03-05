@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: orbit
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - api-deployment.yaml
+  - orchestrator-deployment.yaml
+  - web-deployment.yaml
+  - ingress.yaml
+
+commonLabels:
+  app.kubernetes.io/part-of: orbit-platform
+  app.kubernetes.io/managed-by: kustomize
+
+images:
+  - name: gcr.io/PROJECT_ID/orbit-api
+    newTag: latest
+  - name: gcr.io/PROJECT_ID/orbit-orchestrator
+    newTag: latest
+  - name: gcr.io/PROJECT_ID/orbit-web
+    newTag: latest
+
+# Secret generator - create secrets.env file with actual values
+secretGenerator:
+  - name: orbit-secrets
+    envs:
+      - secrets.env
+    options:
+      disableNameSuffixHash: true

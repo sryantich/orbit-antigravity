@@ -1,0 +1,61 @@
+{
+  "name": "orbit-antigravity",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mobile-first platform for orchestrating Antigravity AI agents",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "e2e"
+  ],
+  "scripts": {
+    "setup": "./scripts/dev-setup.sh",
+    "setup:seed": "./scripts/dev-setup.sh --seed",
+    "dev": "docker compose up -d",
+    "dev:down": "docker compose down",
+    "dev:logs": "docker compose logs -f",
+    "dev:api": "npm run dev --workspace=@orbit/api",
+    "dev:web": "npm run dev --workspace=@orbit/web",
+    "dev:orchestrator": "npm run dev --workspace=@orbit/orchestrator",
+    "build": "npm run build --workspaces --if-present",
+    "clean": "npm run clean --workspaces --if-present",
+    "lint": "eslint . --ext .ts,.tsx --ignore-pattern node_modules --ignore-pattern dist",
+    "lint:fix": "eslint . --ext .ts,.tsx --fix --ignore-pattern node_modules --ignore-pattern dist",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,json,md,yml,yaml}\"",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "npm run test --workspace=@orbit/e2e",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
+    "typecheck": "tsc --noEmit",
+    "health": "./scripts/health-check.sh",
+    "db:push": "npm run db:push --workspace=@orbit/api",
+    "db:migrate": "npm run db:migrate --workspace=@orbit/api",
+    "db:studio": "npm run db:studio --workspace=@orbit/api",
+    "db:seed": "npm run db:seed --workspace=@orbit/api",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.34.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "husky": "^9.0.0",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.2.0",
+    "typescript": "^5.4.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "npm@10.0.0"
+}

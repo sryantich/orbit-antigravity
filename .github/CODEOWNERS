@@ -1,0 +1,24 @@
+# Default owners for everything
+* @antigravity/orbit-team
+
+# Frontend
+/services/web/ @antigravity/frontend-team
+
+# Backend
+/services/api/ @antigravity/backend-team
+/services/orchestrator/ @antigravity/backend-team
+
+# Infrastructure
+/infra/ @antigravity/platform-team
+/docker-compose*.yml @antigravity/platform-team
+
+# Documentation
+/docs/ @antigravity/docs-team
+*.md @antigravity/docs-team
+
+# CI/CD
+/.github/ @antigravity/platform-team
+
+# Security-sensitive files
+/services/api/src/middleware/auth.ts @antigravity/security-team
+/infra/terraform/*.tf @antigravity/security-team

@@ -1,0 +1,190 @@
+// Formatting utilities
+export {
+  formatDate,
+  formatTime,
+  formatDateTime,
+  formatRelativeTime,
+  formatNumber,
+  formatCurrency,
+  formatPercent,
+  formatBytes,
+  formatDuration,
+  truncate,
+  pluralize,
+} from './format';
+
+// Validation utilities
+export {
+  isEmpty,
+  isValidEmail,
+  isValidUrl,
+  hasMinLength,
+  hasMaxLength,
+  isWithinLength,
+  isRequired,
+  isInRange,
+  isPositive,
+  isNonNegative,
+  matchesPattern,
+  isAlphanumeric,
+  isValidSlug,
+  validate,
+  createValidator,
+  type ValidationResult,
+} from './validation';
+
+// Type guards for runtime type checking
+
+import {
+  InstanceStatus,
+  AgentStatus,
+  ArtifactType,
+  ArtifactStatus,
+  type Instance,
+  type Agent,
+  type Artifact,
+  type PlanContent,
+  type DiffContent,
+  type ScreenshotContent,
+  type LogContent,
+} from '../types';
+
+// Status type guards
+export function isInstanceStatus(value: string): value is InstanceStatus {
+  return Object.values(InstanceStatus).includes(value as InstanceStatus);
+}
+
+export function isAgentStatus(value: string): value is AgentStatus {
+  return Object.values(AgentStatus).includes(value as AgentStatus);
+}
+
+export function isArtifactType(value: string): value is ArtifactType {
+  return Object.values(ArtifactType).includes(value as ArtifactType);
+}
+
+export function isArtifactStatus(value: string): value is ArtifactStatus {
+  return Object.values(ArtifactStatus).includes(value as ArtifactStatus);
+}
+
+// Entity type guards
+export function isInstance(obj: unknown): obj is Instance {
+  return (
+    typeof obj === 'object' &&
+    obj !== null &&
+    'id' in obj &&
+    'name' in obj &&
+    'status' in obj &&
+    isInstanceStatus((obj as Instance).status)
+  );
+}
+
+export function isAgent(obj: unknown): obj is Agent {
+  return (
+    typeof obj === 'object' &&
+    obj !== null &&
+    'id' in obj &&
+    'name' in obj &&
+    'prompt' in obj &&
+    'status' in obj &&
+    isAgentStatus((obj as Agent).status)
+  );
+}
+
+export function isArtifact(obj: unknown): obj is Artifact {
+  return (
+    typeof obj === 'object' &&
+    obj !== null &&
+    'id' in obj &&
+    'type' in obj &&
+    'content' in obj &&
+    'status' in obj &&
+    isArtifactType((obj as Artifact).type)
+  );
+}
+
+// Artifact content type guards
+export function isPlanContent(content: unknown): content is PlanContent {
+  return (
+    typeof content === 'object' &&
+    content !== null &&
+    'title' in content &&
+    'steps' in content &&
+    Array.isArray((content as PlanContent).steps)
+  );
+}
+
+export function isDiffContent(content: unknown): content is DiffContent {
+  return (
+    typeof content === 'object' &&
+    content !== null &&
+    'filePath' in content &&
+    'hunks' in content &&
+    'additions' in content &&
+    'deletions' in content
+  );
+}
+
+export function isScreenshotContent(content: unknown): content is ScreenshotContent {
+  return (
+    typeof content === 'object' && content !== null && 'url' in content && 'viewport' in content
+  );
+}
+
+export function isLogContent(content: unknown): content is LogContent {
+  return (
+    typeof content === 'object' &&
+    content !== null &&
+    'entries' in content &&
+    Array.isArray((content as LogContent).entries)
+  );
+}
+
+// Status helpers
+export function isTerminalAgentStatus(status: AgentStatus): boolean {
+  return status === AgentStatus.COMPLETED || status === AgentStatus.FAILED;
+}
+
+export function isActiveAgentStatus(status: AgentStatus): boolean {
+  return (
+    status === AgentStatus.PENDING ||
+    status === AgentStatus.RUNNING ||
+    status === AgentStatus.AWAITING_APPROVAL
+  );
+}
+
+export function isTerminalInstanceStatus(status: InstanceStatus): boolean {
+  return status === InstanceStatus.STOPPED || status === InstanceStatus.ERROR;
+}
+
+// Display helpers
+export function getStatusColor(status: InstanceStatus | AgentStatus | ArtifactStatus): string {
+  const colors: Record<string, string> = {
+    PROVISIONING: 'yellow',
+    RUNNING: 'green',
+    STOPPED: 'gray',
+    ERROR: 'red',
+    PENDING: 'blue',
+    AWAITING_APPROVAL: 'orange',
+    COMPLETED: 'green',
+    FAILED: 'red',
+    APPROVED: 'green',
+    REJECTED: 'red',
+  };
+  return colors[status] || 'gray';
+}
+
+export function getStatusLabel(status: InstanceStatus | AgentStatus | ArtifactStatus): string {
+  const labels: Record<string, string> = {
+    PROVISIONING: 'Provisioning',
+    RUNNING: 'Running',
+    STOPPED: 'Stopped',
+    ERROR: 'Error',
+    PENDING: 'Pending',
+    AWAITING_APPROVAL: 'Awaiting Approval',
+    COMPLETED: 'Completed',
+    FAILED: 'Failed',
+    APPROVED: 'Approved',
+    REJECTED: 'Rejected',
+  };
+  return labels[status] || status;
+}

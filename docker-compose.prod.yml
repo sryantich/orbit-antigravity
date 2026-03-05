@@ -1,0 +1,42 @@
+version: '3.9'
+
+# Production override - use with:
+# docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  api:
+    build:
+      context: ./services/api
+      dockerfile: Dockerfile
+      target: production
+    environment:
+      NODE_ENV: production
+    command: node dist/index.js
+    volumes: [] # No source mounting in prod
+
+  orchestrator:
+    build:
+      context: ./services/orchestrator
+      dockerfile: Dockerfile
+      target: production
+    environment:
+      NODE_ENV: production
+    command: node dist/index.js
+    volumes:
+      - dind-certs-client:/certs/client:ro
+
+  web:
+    build:
+      context: ./services/web
+      dockerfile: Dockerfile
+      target: production
+    environment:
+      NODE_ENV: production
+    command: node server.js
+    volumes: [] # No source mounting in prod
+
+
+  # In production, typically use managed services:
+  # - Cloud SQL for PostgreSQL
+  # - Memorystore for Redis
+  # - Cloud Identity Platform or managed Keycloak
