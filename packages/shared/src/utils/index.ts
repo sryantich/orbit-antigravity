@@ -26,6 +26,28 @@ export {
   type RetryOptions,
 } from './async';
 
+// Result type for explicit error handling
+export {
+  ok,
+  err,
+  isOk,
+  isErr,
+  unwrap,
+  unwrapOr,
+  unwrapOrElse,
+  map,
+  mapErr,
+  andThen,
+  orElse,
+  fromPromise,
+  tryCatch,
+  all,
+  match,
+  type Result,
+  type Ok,
+  type Err,
+} from './result';
+
 // Validation utilities
 export {
   isEmpty,
