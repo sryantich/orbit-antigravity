@@ -178,6 +178,46 @@ export {
   type None,
 } from './option';
 
+// URL manipulation utilities
+export {
+  parseUrl,
+  isValidUrlString,
+  getProtocol,
+  getHostname,
+  getPort,
+  getPathname,
+  getSearch,
+  getHash,
+  getOrigin,
+  parseQueryString,
+  buildQueryString,
+  getQueryParam,
+  getQueryParamAll,
+  hasQueryParam,
+  setQueryParam,
+  setQueryParams,
+  removeQueryParam,
+  removeQueryParams,
+  clearQueryParams,
+  buildUrl,
+  joinPath,
+  joinUrl,
+  encodeUrlComponent,
+  decodeUrlComponent,
+  encodeUrl,
+  decodeUrl,
+  isSameOrigin,
+  isAbsoluteUrl,
+  isRelativeUrl,
+  normalizeUrl,
+  areUrlsEqual,
+  getPathSegments,
+  getFilename,
+  getFileExtension,
+  extractUrls,
+  type UrlComponents,
+} from './url';
+
 // Date and time utilities
 export {
   toDate,
