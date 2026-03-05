@@ -13,6 +13,19 @@ export {
   pluralize,
 } from './format';
 
+// Async utilities
+export {
+  retry,
+  sleep,
+  withTimeout,
+  debounce,
+  throttle,
+  batch,
+  allSettled,
+  deferred,
+  type RetryOptions,
+} from './async';
+
 // Validation utilities
 export {
   isEmpty,
