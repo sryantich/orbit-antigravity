@@ -434,6 +434,26 @@ export {
   type ChunkOptions,
 } from './stream';
 
+// Task queue utilities
+export {
+  TaskQueue,
+  createTaskQueue,
+  createFifoQueue,
+  createPriorityTaskQueue,
+  parallel,
+  rateLimitedMap,
+  retryWithBackoff,
+  type Task,
+  type TaskStatus,
+  type TaskPriority,
+  type QueueOptions,
+  type TaskOptions,
+  type QueueStats,
+  type TaskHandler,
+  type QueueEventType,
+  type QueueEvent,
+} from './queue';
+
 // State machine utilities
 export {
   createStateMachine,
